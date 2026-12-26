@@ -961,23 +961,14 @@ struct RemoteDesktopView: View {
         if model.picture != nil && watchTask != nil { reminderButton }
         if model.picture != nil && model.target != nil { attachmentButton; fullscreenButton; if !tablet {speakerButton}; skyButton }
     }
-    @available(iOS 27.1, *)
     private func portraitToolbarSlot(_ geo: GeometryProxy, topInset: CGFloat) -> CGRect {
         // Leave room for the clock and connectivity indicators even when the
         // system reports only the camera as an occlusion.
+        // NOTE: geo.reservedRegions (iOS 27.1) is not in the Xcode 26 SDK used
+        // for the unsigned CI build, so occlusion regions are not subtracted.
         let margin = min(100, geo.size.width * 0.22)
         // The Duo status indicators sit above the bottom edge of the safe area.
-        let band = CGRect(x:margin,y:max(0,topInset-56),width:max(1,geo.size.width-2*margin),height:44)
-        var start = band.minX
-        var largest = CGRect.zero
-        for region in geo.reservedRegions(kind:.occlusion).map(\.frame).sorted(by:{ $0.minX < $1.minX }) where region.intersects(band) {
-            let width = max(0,region.minX-start-4)
-            if width > largest.width { largest=CGRect(x:start,y:band.minY,width:width,height:44) }
-            start=max(start,region.maxX+4)
-        }
-        let remaining = max(0,band.maxX-start)
-        if remaining > largest.width { return CGRect(x:start,y:band.minY,width:remaining,height:44) }
-        return largest
+        return CGRect(x:margin,y:max(0,topInset-56),width:max(1,geo.size.width-2*margin),height:44)
     }
 
     @ToolbarContentBuilder
@@ -1733,7 +1724,7 @@ struct RemoteDesktopView: View {
         }
     }
     @ViewBuilder private func workspace(safeBottom: CGFloat, seated: Bool, wide: Bool, landscape: Bool) -> some View {
-        let surface = benefitDialogs(watchDecorated(WorkspaceLayer { AnyView(workspaceContents(safeBottom:safeBottom, seated:seated, wide:wide, landscape:landscape)) }))
+        let surfaceBase = benefitDialogs(watchDecorated(WorkspaceLayer { AnyView(workspaceContents(safeBottom:safeBottom, seated:seated, wide:wide, landscape:landscape)) }))
         .overlay {
             if let target = model.target {
                 ConnectionProgressCard(progress:model.progress, policy:model.account?.privateRoute ?? "off",
@@ -1802,6 +1793,7 @@ struct RemoteDesktopView: View {
                  .transition(.move(edge:.top).combined(with:.scale(scale:0.84)).combined(with:.opacity))
             }
         }
+        let surface = AnyView(surfaceBase)
         .onChange(of:scene) { _,state in if state != .active {speaker.stop();if state == .background {cancelVoicePicker();if sky.pilot || sky.handsFree {sky.exitMode()}}} }
         .onChange(of:fullscreen) { _,active in if !active {speaker.stop()} }
         .task(id:voicePreviewRevision) {
@@ -1850,13 +1842,14 @@ struct RemoteDesktopView: View {
         .onChange(of:model.target != nil && model.snapshot?.inputEnabled == false) { _,readOnly in
             if readOnly { announce("当前只能观看。请在电脑上允许 Sharkode 控制输入。",kind:.notice) }
         }
+        let surfaceTimed = AnyView(surface)
         .task(id:feedbackID) {
             guard feedback != nil, feedbackKind != .obstruction else {return}
             if feedbackKind == .pilot && (feedback?.count ?? 0) > 45 { return }
             try? await Task.sleep(for:.seconds(feedbackKind == .pilot ? 8 : feedbackKind == .notice ? 6 : 2.6)); guard !Task.isCancelled else {return}
             withAnimation(reduce ? nil : .easeOut(duration:0.2)) { feedback=nil }
         }
-        surface.overlay(alignment:.top) {
+        let chained = AnyView(surfaceTimed.overlay(alignment:.top) {
             let left = max(voice.remaining,sky.remaining)
             if left > 0 {
                 Text("录音即将结束 · 还剩 \(left) 秒")
@@ -1896,7 +1889,8 @@ struct RemoteDesktopView: View {
         .sheet(isPresented:$attachmentSheet) { AttachmentPanel(files:attachments, model:model).stationHalfSheet() }
         .sheet(isPresented: $historySheet) { HistorySheet(model:model).stationHalfSheet() }
         .sheet(isPresented: $settingsSheet) { PhoneSettings(model:model).stationTallSheet().preferredColorScheme(coreScheme) }
-        .onChange(of:model.pairing?.device) { _,_ in companion=nil }
+        .onChange(of:model.pairing?.device) { _,_ in companion=nil })
+        AnyView(chained)
         .overlay(alignment:.leading) {
             if tablet && wide && windowSheet {
                 GeometryReader { bounds in
@@ -3394,13 +3388,9 @@ private struct RemoteHingeObserver: ViewModifier {
     @Binding var full: Bool
 
     func body(content: Content) -> some View {
-        if #available(iOS 27.1, *) {
-            content.onHingeChange { _, next in
-                closed = next.hinge?.status == .closed
-                partial = next.hinge?.status == .partiallyOpen
-                full = next.hinge?.status == .fullyOpen
-            }
-        } else { content }
+        // NOTE: onHingeChange (iOS 27.1) is not in the Xcode 26 SDK used for
+        // the unsigned CI build; hinge state stays at its defaults.
+        content
     }
 }
 
