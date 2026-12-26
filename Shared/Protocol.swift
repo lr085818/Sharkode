@@ -278,10 +278,10 @@ struct LinkError: LocalizedError {
 }
 
 enum SharkodeService {
-    static let activeHost = "gateway.example.invalid"
+    static let activeHost = "sharkode.hellowrt.top"
     static let previousHost = "legacy.example.invalid"
     // The first production endpoint is also the original local keychain namespace.
-    static let originalHost = "192.0.2.45"
+    static let originalHost = "103.56.219.209"
     static func host(_ stored: String, port: UInt16) -> String {
         if port == 443 && [originalHost, "preview.example.invalid", previousHost, activeHost].contains(stored.lowercased()) {
             return activeHost
