@@ -236,7 +236,7 @@ func (m mappingRequest) remove(c net.Conn) {
 // socket, and verify the lease against STUN on the actual candidate port.
 func (r *routeNet) BeginMapping(local, server *net.UDPAddr) func(*net.UDPAddr, <-chan struct{}) {
 	s := r.lease
-	if s == nil || server == nil || local == nil || server.Port != 443 || server.IP.String() != "192.0.2.45" {
+	if s == nil || server == nil || local == nil || server.Port != 3478 || server.IP.String() != "103.56.219.209" {
 		return nil
 	}
 	ip := local.AddrPort().Addr().Unmap()

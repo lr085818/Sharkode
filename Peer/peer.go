@@ -87,9 +87,9 @@ func answerLinkOnNetwork(stun, offer string, base transport.Net, relay ...*relay
 	return p, err
 }
 
-const primaryDNS = "gateway.example.invalid:443"
-const primaryIPv6 = "[2408:4005:310:e400:79c8:f852:4988:f9c5]:443"
-const primaryIPv4 = "192.0.2.45:443"
+const primaryDNS = "sharkode.hellowrt.top:3478"
+const primaryIPv6 = "sharkode.hellowrt.top:3478"
+const primaryIPv4 = "103.56.219.209:3478"
 
 func builtInPrimary(stun string) bool {
 	return stun == "stun:"+primaryIPv4 || stun == "stun:"+primaryDNS
