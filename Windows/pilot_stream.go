@@ -7,7 +7,7 @@ import (
 	"time"
 )
 
-const pilotSpeechURL = "wss://gateway.example.invalid/v1/pilot/speech/live"
+const pilotSpeechURL = "wss://sharkode.hellowrt.top/v1/pilot/speech/live"
 
 type pilotTranscript struct {
 	text string
