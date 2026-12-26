@@ -1,0 +1,41 @@
+name: Build iOS IPA (unsigned)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.26.2"
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Build Peer xcframework
+        run: bash Tools/build-peer.sh
+      - name: Generate Xcode project
+        run: python3 Tools/apple-project.py
+      - name: Build unsigned app
+        run: |
+          xcodebuild -project PulseLink.xcodeproj -scheme PulseLink \
+            -configuration Release -sdk iphoneos \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" \
+            build
+      - name: Package unsigned IPA
+        run: |
+          APP=$(find build/DerivedData/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' | head -1)
+          echo "app: $APP"
+          mkdir -p build/Payload
+          cp -R "$APP" build/Payload/
+          cd build && zip -qry Sharkode-unsigned.ipa Payload
+          ls -lh Sharkode-unsigned.ipa
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sharkode-unsigned-ipa
+          path: build/Sharkode-unsigned.ipa
