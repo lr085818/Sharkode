@@ -60,7 +60,7 @@ install_node() {
             tail -n +@line@ "$0" >"$archive"
         else
             curl -fL --proto '=https' --proto-redir '=https' --retry 2 --connect-timeout 15 --progress-bar \
-              "https://download.gateway.example.invalid/downloads/relay/$sha/Sharkode-Relay-$arch.tar.gz" -o "$archive" || fail '镜像下载失败，检查网络后重新运行即可。'
+              "https://download.hellowrt.top/downloads/relay/$sha/Sharkode-Relay-$arch.tar.gz" -o "$archive" || fail '镜像下载失败，检查网络后重新运行即可。'
         fi
         printf '%s  %s\n' "$sha" "$archive" | sha256sum -c - >/dev/null || fail '镜像校验失败，未运行。'
         docker load -i "$archive" >/dev/null

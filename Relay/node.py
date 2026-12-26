@@ -14,7 +14,7 @@ import struct
 import time
 
 STATE = Path("/relay/turnserver.conf")
-GATEWAY = "gateway.example.invalid"
+GATEWAY = "sharkode.hellowrt.top"
 DENY = ("0.0.0.0/8", "10.0.0.0/8", "100.64.0.0/10", "127.0.0.0/8",
         "169.254.0.0/16", "172.16.0.0/12", "192.0.0.0/24", "192.0.2.0/24",
         "192.168.0.0/16", "198.18.0.0/15", "198.51.100.0/24", "203.0.113.0/24",
@@ -31,7 +31,7 @@ def config(reply, local, tls):
         "listening-ip=" + str(private), "relay-ip=" + str(private),
         "listening-port=3478", "min-port=49160", "max-port=49260",
         "fingerprint", "use-auth-secret", "static-auth-secret=" + secret,
-        "realm=private.gateway.example.invalid", "no-cli", "no-multicast-peers", "no-tcp-relay",
+        "realm=private.sharkode.hellowrt.top", "no-cli", "no-multicast-peers", "no-tcp-relay",
         "no-dtls", "total-quota=80", "user-quota=8", "stale-nonce=600",
         "no-software-attribute", "simple-log", "log-file=/dev/null", "userdb=/tmp/turn.sqlite",
         "pidfile=/tmp/turn.pid", "no-tlsv1", "no-tlsv1_1",

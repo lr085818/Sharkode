@@ -11,7 +11,7 @@
 上线后，在手机「设置 → 连接与画质 → 私有中转」点「复制服务器安装命令」。用 root 登录自己的公网 Linux 服务器，在终端粘贴并回车。建议使用 Ubuntu 或 Debian，若没有 Docker，脚本会尝试从系统软件源安装并启动。请先在云服务器安全组和防火墙放行 TCP 3478、UDP 3478 和 UDP 49160–49260。安装脚本不改防火墙。
 
 ```sh
-curl -fsSL https://gateway.example.invalid/relay.sh | sh
+curl -fsSL https://sharkode.hellowrt.top/relay.sh | sh
 ```
 
 在手机上点「扫描节点二维码」，扫描终端里的码并确认绑定。也可以复制下面那串 24 位绑定码。5 分钟内完成即可。之后照常打开电脑画面，能直连就直连，连不上才尝试自己的节点。第一次可用「仅私有中转」检查是否能出画，测完改回「优先直连」。
@@ -19,7 +19,7 @@ curl -fsSL https://gateway.example.invalid/relay.sh | sh
 **重复运行保留原绑定。** 如未及时扫码，请在同一台服务器执行下面的换码命令。这会重置密钥并重启节点，已绑定过的用户需要先在手机上移除原节点再重新扫码。
 
 ```sh
-curl -fsSL https://gateway.example.invalid/relay.sh | sh -s -- --reset
+curl -fsSL https://sharkode.hellowrt.top/relay.sh | sh -s -- --reset
 ```
 
 - 使用一键安装的用户可用 `docker stop sharkode-relay` 暂停，用 `docker start sharkode-relay` 恢复。数据存放在 `sharkode-relay-data` 卷。停止节点前先在手机取消选中节点。

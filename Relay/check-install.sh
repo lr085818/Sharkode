@@ -26,7 +26,7 @@ cat >/tmp/stub/curl <<'EOF'
 set -eu
 while [ "$#" -gt 0 ];do
  case "$1" in
-  https://download.gateway.example.invalid/*) file="/dist/${1#https://download.gateway.example.invalid/}";;
+  https://download.hellowrt.top/*) file="/dist/${1#https://download.hellowrt.top/}";;
   -o) shift; cp "$file" "$1";;
  esac
  shift
