@@ -3,7 +3,7 @@ import Foundation
 
 // Pilot uses a separate, metered route without account or model credentials.
 enum SpeechGateway {
-  static let server = URL(string: "https://gateway.example.invalid")!
+  static let server = URL(string: "https://sharkode.hellowrt.top")!
   static let client: URLSession = {
     let config = URLSessionConfiguration.ephemeral
     config.httpCookieStorage = nil
