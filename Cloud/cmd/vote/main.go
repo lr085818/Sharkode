@@ -94,7 +94,7 @@ func (p *poll) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	switch r.Method {
 	case "GET":
 	case "POST":
-		if origin := r.Header.Get("Origin"); origin != "" && origin != "https://gateway.example.invalid" {
+		if origin := r.Header.Get("Origin"); origin != "" && origin != "https://sharkode.hellowrt.top" {
 			w.WriteHeader(403)
 			return
 		}
