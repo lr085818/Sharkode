@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum ReviewLinks {
-    static let websiteHost = "gateway.example.invalid"
+    static let websiteHost = "sharkode.hellowrt.top"
     static let website = URL(string: "https://" + websiteHost + "/")!
     static let privacy = website.appendingPathComponent("privacy", isDirectory: true)
     static let support = website.appendingPathComponent("support", isDirectory: true)
