@@ -69,7 +69,7 @@ targets:
       properties:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        SUFeedURL: https://gateway.example.invalid/downloads/mac/appcast.xml
+        SUFeedURL: https://sharkode.hellowrt.top/downloads/mac/appcast.xml
         SUPublicEDKey: "REPLACE_WITH_OWN_SPARKLE_KEY"
         SUEnableAutomaticChecks: false
     sources:
